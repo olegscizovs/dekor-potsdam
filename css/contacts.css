@@ -70,6 +70,28 @@
     filter: none;
 }
 
+.map-external-link {
+    display: inline-block;
+    margin-top: var(--space-xs);
+    padding: var(--space-xs) var(--space-sm);
+    font-size: 0.85rem;
+    color: var(--color-accent);
+    text-decoration: none;
+    border: 1px solid var(--color-border);
+    border-radius: 4px;
+    background: var(--color-bg-surface);
+    transition: background var(--transition-smooth), color var(--transition-smooth);
+    position: absolute;
+    bottom: 12px;
+    right: 12px;
+    z-index: 10;
+}
+
+.map-external-link:hover {
+    background: var(--color-accent);
+    color: var(--color-bg-base);
+}
+
 /* Responsive Breakpoints */
 @media (max-width: 900px) {
     .contacts-grid {

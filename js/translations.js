@@ -1,9 +1,16 @@
 /**
- * Translation Dictionary for i18n
- * Supports German (de), English (en), and Russian (ru).
+ * Immutable Translation Dictionary for Internationalization (i18n).
+ * 
+ * Provides localized text key-value mappings for German ('de'), English ('en'),
+ * and Russian ('ru') UI elements. Frozen with Object.freeze to guarantee runtime immutability.
+ * 
+ * @type {Readonly<Record<string, Readonly<Record<string, string>>>>}
+ * @property {Readonly<Record<string, string>>} de - German language dictionary mapping
+ * @property {Readonly<Record<string, string>>} en - English language dictionary mapping
+ * @property {Readonly<Record<string, string>>} ru - Russian language dictionary mapping
  */
-const translations = {
-    de: {
+const translations = Object.freeze({
+    de: Object.freeze({
         heroTitle: "Ihr Zuhause, Ihre Wohlfühloase",
         heroSubtext: "Ob stilvolle Gestaltung von Wänden, Decken oder Böden - wir verwandeln Ihr Büro, Ihr Zuhause oder Ihr Geschäft in eine einzigartige Wohlfühloase.",
         heroCTA: "Entdecken Sie unsere Kunst",
@@ -42,7 +49,6 @@ const translations = {
         navContacts: "Kontakt",
         footerCopy: "© 2026 Dekor Potsdam. Alle Rechte vorbehalten.",
         
-        // New Impressum Keys
         navImpressum: "Impressum",
         navBackHome: "Zurück zur Startseite",
         impressumTitle: "Impressum",
@@ -52,8 +58,8 @@ const translations = {
         vatLabel: "Umsatzsteuer-Identifikationsnummer gemäß § 27 a Umsatzsteuergesetz:",
         impressumSection4: "Verbraucherstreitbeilegung/Universalschlichtungsstelle",
         disputeText: "Wir sind zur Teilnahme an einem Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle weder verpflichtet noch bereit."
-    },
-    en: {
+    }),
+    en: Object.freeze({
         heroTitle: "Your Home, Your Oasis of Well-being",
         heroSubtext: "Whether stylish design of walls, ceilings or floors - we transform your office, your home or your shop into a unique oasis of well-being.",
         heroCTA: "Discover our art",
@@ -92,7 +98,6 @@ const translations = {
         navContacts: "Contact",
         footerCopy: "© 2026 Dekor Potsdam. All rights reserved.",
         
-        // New Impressum Keys
         navImpressum: "Legal Notice",
         navBackHome: "Back to Home",
         impressumTitle: "Legal Notice",
@@ -102,8 +107,8 @@ const translations = {
         vatLabel: "VAT identification number according to § 27 a of the German VAT Act:",
         impressumSection4: "Consumer Dispute Resolution",
         disputeText: "We are neither obliged nor willing to participate in dispute resolution proceedings before a consumer arbitration board."
-    },
-    ru: {
+    }),
+    ru: Object.freeze({
         heroTitle: "Ваш дом, ваш оазис благополучия",
         heroSubtext: "Будь то стильный дизайн стен, потолков или полов - мы превратим ваш офис, дом или магазин в уникальный оазис благополучия.",
         heroCTA: "Откройте для себя наше искусство",
@@ -142,7 +147,6 @@ const translations = {
         navContacts: "Контакты",
         footerCopy: "© 2026 Dekor Potsdam. Все права защищены.",
         
-        // New Impressum Keys
         navImpressum: "Правовая информация",
         navBackHome: "Назад на главную",
         impressumTitle: "Правовая информация",
@@ -152,5 +156,5 @@ const translations = {
         vatLabel: "Идентификационный номер НДС в соответствии с § 27 a Закона о налоге на добавленную стоимость:",
         impressumSection4: "Разрешение потребительских споров",
         disputeText: "Мы не обязаны и не готовы участвовать в разбирательствах по разрешению споров в органах потребительского арбитража."
-    }
-};
+    })
+});

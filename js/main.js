@@ -3,224 +3,306 @@
  * Focus: Modularity, Accessibility, and Strict DOM Handling.
  */
 
-// Safe i18n Language Update
+// Named Constants
+const DEFAULT_LANGUAGE = 'de';
+const STORAGE_KEY_PREFERRED_LANG = 'preferredLang';
+const SCROLL_TOP_THRESHOLD_PX = 300;
+const REVEAL_THRESHOLD = 0.15;
+const REVEAL_ROOT_MARGIN = '0px 0px -50px 0px';
+const PARALLAX_SPEED_FACTOR = 0.4;
+
+/**
+ * Evaluates whether a keyboard event corresponds to an interactive activation key (Enter or Space).
+ * Used across custom button elements to provide full WCAG keyboard navigation support.
+ *
+ * @param {KeyboardEvent} event - The keyboard event object dispatched by the browser.
+ * @returns {boolean} Returns true if the key is 'Enter' or ' ' (Space), false otherwise.
+ */
+function isActivationKey(event) {
+    return event.key === 'Enter' || event.key === ' ';
+}
+
+/**
+ * Safely reads the user's previously selected language code from browser localStorage.
+ * Handles potential security or privacy exceptions (e.g. cookies/storage disabled).
+ *
+ * @returns {string} The stored language code ('de', 'en', 'ru') or DEFAULT_LANGUAGE ('de') fallback.
+ */
+function getStoredLanguage() {
+    try {
+        return localStorage.getItem(STORAGE_KEY_PREFERRED_LANG) || DEFAULT_LANGUAGE;
+    } catch (error) {
+        console.warn('Unable to read language preference from localStorage:', error);
+        return DEFAULT_LANGUAGE;
+    }
+}
+
+/**
+ * Safely saves the user's active language choice to browser localStorage for future visits.
+ * Catches storage quota exceptions or privacy restriction failures without breaking execution.
+ *
+ * @param {string} langCode - Two-character language code to store ('de', 'en', 'ru').
+ * @returns {void}
+ */
+function setStoredLanguage(langCode) {
+    try {
+        localStorage.setItem(STORAGE_KEY_PREFERRED_LANG, langCode);
+    } catch (error) {
+        console.warn('Unable to save language preference to localStorage:', error);
+    }
+}
+
+/**
+ * Updates DOM text contents across all elements bearing a `data-i18n` attribute.
+ * Synchronizes language dictionary mappings and updates active state classes on header language buttons.
+ *
+ * @param {string} langCode - Target language code ('de', 'en', 'ru').
+ * @returns {void}
+ * 
+ * @security Strictly uses textContent to assign dictionary values to prevent XSS / HTML injection.
+ */
 function setLanguage(langCode) {
-    if (typeof translations === 'undefined' || !translations[langCode]) return;
+    if (typeof translations === 'undefined' || !translations[langCode]) {
+        return;
+    }
 
     const dictionary = translations[langCode];
     const elementsToTranslate = document.querySelectorAll('[data-i18n]');
 
     elementsToTranslate.forEach(element => {
-        const key = element.getAttribute('data-i18n');
-        if (dictionary[key]) {
+        const translationKey = element.getAttribute('data-i18n');
+        if (dictionary[translationKey]) {
             // SECURE EXECUTION: Strictly use textContent to neutralize potential HTML injection
-            element.textContent = dictionary[key];
+            element.textContent = dictionary[translationKey];
         }
     });
 
-    // Update active state on language buttons
-    document.querySelectorAll('.lang-btn').forEach(btn => {
-        if (btn.getAttribute('data-lang') === langCode) {
-            btn.classList.add('active');
+    const languageButtons = document.querySelectorAll('.lang-btn');
+    languageButtons.forEach(buttonElement => {
+        if (buttonElement.getAttribute('data-lang') === langCode) {
+            buttonElement.classList.add('active');
         } else {
-            btn.classList.remove('active');
+            buttonElement.classList.remove('active');
         }
     });
 
-    // Save preference
-    try {
-        localStorage.setItem('preferredLang', langCode);
-    } catch (e) {
-        console.warn('Unable to save language preference to localStorage:', e);
-    }
+    setStoredLanguage(langCode);
 }
 
-// Lightbox Modal Component
-function initLightbox(galleryImages) {
+/**
+ * Initializes Lightbox Modal Component for image gallery preview.
+ * Binds click backdrop listeners, modal close buttons, previous/next controls, and custom event listeners.
+ * 
+ * @param {string[]} galleryImageSources - Array of image URL strings from the active gallery.
+ * @returns {void}
+ * 
+ * @listens CustomEvent#openLightbox - Listens for 'openLightbox' custom event containing detail.index.
+ * @listens KeyboardEvent#keydown - Listens for Escape (close), ArrowRight (next), ArrowLeft (previous).
+ */
+function initLightbox(galleryImageSources) {
     const lightboxModal = document.getElementById('lightbox-modal');
-    const lightboxImg = document.getElementById('lightbox-img');
-    const lightboxClose = document.querySelector('.lightbox-close');
-    const lightboxPrev = document.querySelector('.lightbox-prev');
-    const lightboxNext = document.querySelector('.lightbox-next');
+    const lightboxImage = document.getElementById('lightbox-img');
+    const lightboxCloseButton = document.querySelector('.lightbox-close');
+    const lightboxPreviousButton = document.querySelector('.lightbox-prev');
+    const lightboxNextButton = document.querySelector('.lightbox-next');
+
+    if (!lightboxModal || !lightboxImage || !lightboxCloseButton || !galleryImageSources || galleryImageSources.length === 0) {
+        return;
+    }
 
     let currentLightboxIndex = 0;
 
-    if (lightboxModal && lightboxImg && lightboxClose && galleryImages && galleryImages.length > 0) {
-        const updateLightboxImage = (index) => {
-            if (index < 0 || index >= galleryImages.length) return;
-            lightboxImg.setAttribute('src', galleryImages[index]);
-            lightboxImg.setAttribute('alt', 'Gallery Image');
-        };
-
-        const openLightbox = (index) => {
-            currentLightboxIndex = index;
-            updateLightboxImage(index);
-            lightboxModal.removeAttribute('hidden');
-            lightboxClose.focus();
-        };
-
-        document.addEventListener('openLightbox', (e) => {
-            openLightbox(e.detail.index);
-        });
-
-        const closeLightbox = () => {
-            lightboxModal.setAttribute('hidden', '');
-            lightboxImg.setAttribute('src', ''); // Clear source
-        };
-
-        const nextLightboxImage = () => {
-            currentLightboxIndex = (currentLightboxIndex + 1) % galleryImages.length;
-            updateLightboxImage(currentLightboxIndex);
-        };
-
-        const prevLightboxImage = () => {
-            currentLightboxIndex = (currentLightboxIndex - 1 + galleryImages.length) % galleryImages.length;
-            updateLightboxImage(currentLightboxIndex);
-        };
-
-        lightboxClose.addEventListener('click', closeLightbox);
-
-        if (lightboxPrev) {
-            lightboxPrev.addEventListener('click', (e) => {
-                e.stopPropagation();
-                prevLightboxImage();
-            });
-        }
-
-        if (lightboxNext) {
-            lightboxNext.addEventListener('click', (e) => {
-                e.stopPropagation();
-                nextLightboxImage();
-            });
-        }
-
-        lightboxModal.addEventListener('click', (e) => {
-            if (e.target === lightboxModal) closeLightbox();
-        });
-
-        document.addEventListener('keydown', (e) => {
-            if (!lightboxModal.hasAttribute('hidden')) {
-                if (e.key === 'Escape') closeLightbox();
-                if (e.key === 'ArrowRight') nextLightboxImage();
-                if (e.key === 'ArrowLeft') prevLightboxImage();
-            }
-        });
-    }
-}
-
-// Main DOM Content Loaded Initializer
-document.addEventListener('DOMContentLoaded', () => {
-    // 1. Language Switcher initialization
-    const langButtons = document.querySelectorAll('.lang-btn');
-    langButtons.forEach(btn => {
-        btn.addEventListener('click', () => {
-            const langCode = btn.getAttribute('data-lang');
-            setLanguage(langCode);
-        });
-
-        // Keyboard support (Space/Enter)
-        btn.addEventListener('keydown', (e) => {
-            if (e.key === 'Enter' || e.key === ' ') {
-                e.preventDefault();
-                const langCode = btn.getAttribute('data-lang');
-                setLanguage(langCode);
-            }
-        });
-    });
-
-    // 2. Burger Menu Setup
-    const burgerMenu = document.querySelector('.burger-menu');
-    const mobileNav = document.getElementById('mobile-nav');
-    const mobileLinks = document.querySelectorAll('.mobile-link');
-
-    if (burgerMenu && mobileNav) {
-        const toggleMenu = () => {
-            const isExpanded = burgerMenu.getAttribute('aria-expanded') === 'true';
-            burgerMenu.setAttribute('aria-expanded', !isExpanded);
-            mobileNav.setAttribute('aria-hidden', isExpanded ? 'true' : 'false');
-            burgerMenu.classList.toggle('is-active');
-            mobileNav.classList.toggle('is-open');
-
-            // Prevent body scroll when menu is open
-            document.body.style.overflow = isExpanded ? '' : 'hidden';
-        };
-
-        burgerMenu.addEventListener('click', toggleMenu);
-
-        // Close menu when clicking a link
-        mobileLinks.forEach(link => {
-            link.addEventListener('click', () => {
-                if (mobileNav.classList.contains('is-open')) {
-                    toggleMenu();
-                }
-            });
-        });
-    }
-
-    // 3. CTA Smooth Scroll
-    const discoverBtn = document.getElementById('discover-btn');
-    const aboutSection = document.getElementById('about');
-
-    if (discoverBtn && aboutSection) {
-        discoverBtn.addEventListener('click', () => {
-            aboutSection.scrollIntoView({ behavior: 'smooth' });
-        });
-
-        // Keyboard support for custom buttons acting as links
-        discoverBtn.addEventListener('keydown', (e) => {
-            if (e.key === 'Enter' || e.key === ' ') {
-                e.preventDefault();
-                aboutSection.scrollIntoView({ behavior: 'smooth' });
-            }
-        });
-    }
-
-    // 4. Back to Top Button Setup
-    const backToTopBtn = document.getElementById('back-to-top');
-
-    window.addEventListener('scroll', () => {
-        if (backToTopBtn) {
-            if (window.scrollY > 300) {
-                backToTopBtn.classList.add('visible');
-            } else {
-                backToTopBtn.classList.remove('visible');
-            }
-        }
-    });
-
-    if (backToTopBtn) {
-        backToTopBtn.addEventListener('click', () => {
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-        });
-
-        backToTopBtn.addEventListener('keydown', (e) => {
-            if (e.key === 'Enter' || e.key === ' ') {
-                e.preventDefault();
-                window.scrollTo({ top: 0, behavior: 'smooth' });
-            }
-        });
-    }
-
-    // 5. Initialize Components if loaded on page
-    if (typeof initSlider === 'function') {
-        initSlider();
-    }
-
-    let galleryImages = [];
-    if (typeof initSliceGallery === 'function') {
-        galleryImages = initSliceGallery();
-    }
-
-    initLightbox(galleryImages);
-
-    // 6. Intersection Observer Scroll Reveals
-    const revealElements = document.querySelectorAll('.reveal-on-scroll');
-    const revealOptions = {
-        threshold: 0.15,
-        rootMargin: "0px 0px -50px 0px"
+    const updateLightboxImage = (index) => {
+        if (index < 0 || index >= galleryImageSources.length) return;
+        lightboxImage.setAttribute('src', galleryImageSources[index]);
+        lightboxImage.setAttribute('alt', 'Gallery Image');
     };
 
-    const revealOnScroll = new IntersectionObserver((entries, observer) => {
+    const openLightbox = (index) => {
+        currentLightboxIndex = index;
+        updateLightboxImage(index);
+        lightboxModal.removeAttribute('hidden');
+        lightboxCloseButton.focus();
+    };
+
+    const closeLightbox = () => {
+        lightboxModal.setAttribute('hidden', '');
+        lightboxImage.setAttribute('src', '');
+    };
+
+    const nextLightboxImage = () => {
+        currentLightboxIndex = (currentLightboxIndex + 1) % galleryImageSources.length;
+        updateLightboxImage(currentLightboxIndex);
+    };
+
+    const prevLightboxImage = () => {
+        currentLightboxIndex = (currentLightboxIndex - 1 + galleryImageSources.length) % galleryImageSources.length;
+        updateLightboxImage(currentLightboxIndex);
+    };
+
+    document.addEventListener('openLightbox', (event) => {
+        openLightbox(event.detail.index);
+    });
+
+    lightboxCloseButton.addEventListener('click', closeLightbox);
+
+    if (lightboxPreviousButton) {
+        lightboxPreviousButton.addEventListener('click', (event) => {
+            event.stopPropagation();
+            prevLightboxImage();
+        });
+    }
+
+    if (lightboxNextButton) {
+        lightboxNextButton.addEventListener('click', (event) => {
+            event.stopPropagation();
+            nextLightboxImage();
+        });
+    }
+
+    lightboxModal.addEventListener('click', (event) => {
+        if (event.target === lightboxModal) {
+            closeLightbox();
+        }
+    });
+
+    document.addEventListener('keydown', (event) => {
+        if (lightboxModal.hasAttribute('hidden')) return;
+
+        if (event.key === 'Escape') closeLightbox();
+        if (event.key === 'ArrowRight') nextLightboxImage();
+        if (event.key === 'ArrowLeft') prevLightboxImage();
+    });
+}
+
+/**
+ * Binds click and keyboard listeners to header language buttons (DE, EN, RU).
+ * 
+ * @returns {void}
+ */
+function setupLanguageSwitcher() {
+    const languageButtons = document.querySelectorAll('.lang-btn');
+    languageButtons.forEach(buttonElement => {
+        const handleLanguageChange = () => {
+            const langCode = buttonElement.getAttribute('data-lang');
+            setLanguage(langCode);
+        };
+
+        buttonElement.addEventListener('click', handleLanguageChange);
+        buttonElement.addEventListener('keydown', (event) => {
+            if (isActivationKey(event)) {
+                event.preventDefault();
+                handleLanguageChange();
+            }
+        });
+    });
+}
+
+/**
+ * Initializes mobile hamburger menu toggle functionality and ARIA accessibility states.
+ * Automatically closes menu when navigation links are selected.
+ * 
+ * @returns {void}
+ */
+function setupBurgerMenu() {
+    const burgerMenuButton = document.querySelector('.burger-menu');
+    const mobileNavigation = document.getElementById('mobile-nav');
+    const mobileNavLinks = document.querySelectorAll('.mobile-link');
+
+    if (!burgerMenuButton || !mobileNavigation) return;
+
+    const toggleMenu = () => {
+        const isExpanded = burgerMenuButton.getAttribute('aria-expanded') === 'true';
+        burgerMenuButton.setAttribute('aria-expanded', !isExpanded);
+        mobileNavigation.setAttribute('aria-hidden', isExpanded ? 'true' : 'false');
+        burgerMenuButton.classList.toggle('is-active');
+        mobileNavigation.classList.toggle('is-open');
+
+        document.body.style.overflow = isExpanded ? '' : 'hidden';
+    };
+
+    burgerMenuButton.addEventListener('click', toggleMenu);
+
+    mobileNavLinks.forEach(linkElement => {
+        linkElement.addEventListener('click', () => {
+            if (mobileNavigation.classList.contains('is-open')) {
+                toggleMenu();
+            }
+        });
+    });
+}
+
+/**
+ * Configures hero section Call-To-Action ("Entdecken Sie unsere Kunst") smooth scrolling to #about.
+ * 
+ * @returns {void}
+ */
+function setupDiscoverButton() {
+    const discoverButton = document.getElementById('discover-btn');
+    const aboutSection = document.getElementById('about');
+
+    if (!discoverButton || !aboutSection) return;
+
+    const scrollToAbout = () => {
+        aboutSection.scrollIntoView({ behavior: 'smooth' });
+    };
+
+    discoverButton.addEventListener('click', scrollToAbout);
+    discoverButton.addEventListener('keydown', (event) => {
+        if (isActivationKey(event)) {
+            event.preventDefault();
+            scrollToAbout();
+        }
+    });
+}
+
+/**
+ * Initializes floating "Back to Top" navigation button.
+ * Monitors scroll position to toggle visibility class and provides smooth scroll to page top.
+ * 
+ * @returns {void}
+ */
+function setupBackToTopButton() {
+    const backToTopButton = document.getElementById('back-to-top');
+    if (!backToTopButton) return;
+
+    window.addEventListener('scroll', () => {
+        if (window.scrollY > SCROLL_TOP_THRESHOLD_PX) {
+            backToTopButton.classList.add('visible');
+        } else {
+            backToTopButton.classList.remove('visible');
+        }
+    });
+
+    const scrollToTop = () => {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    };
+
+    backToTopButton.addEventListener('click', scrollToTop);
+    backToTopButton.addEventListener('keydown', (event) => {
+        if (isActivationKey(event)) {
+            event.preventDefault();
+            scrollToTop();
+        }
+    });
+}
+
+/**
+ * Sets up IntersectionObserver for elements with `.reveal-on-scroll` class.
+ * Triggers fade-in/slide-up animations when elements enter viewport.
+ * 
+ * @returns {void}
+ */
+function setupScrollReveals() {
+    const revealElements = document.querySelectorAll('.reveal-on-scroll');
+    if (revealElements.length === 0) return;
+
+    const revealOptions = {
+        threshold: REVEAL_THRESHOLD,
+        rootMargin: REVEAL_ROOT_MARGIN
+    };
+
+    const revealObserver = new IntersectionObserver((entries, observer) => {
         entries.forEach(entry => {
             if (entry.isIntersecting) {
                 entry.target.classList.add('is-revealed');
@@ -229,34 +311,69 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }, revealOptions);
 
-    revealElements.forEach(el => {
-        revealOnScroll.observe(el);
+    revealElements.forEach(element => {
+        revealObserver.observe(element);
     });
+}
 
-    // 7. Parallax Background Animation
-    const heroBg = document.querySelector('.hero-bg');
-    let ticking = false;
+/**
+ * Configures parallax translation animation for hero background image.
+ * Uses requestAnimationFrame throttling to prevent layout thrashing during scroll events.
+ * 
+ * @returns {void}
+ */
+function setupParallaxEffect() {
+    const heroBackgroundElement = document.querySelector('.hero-bg');
+    if (!heroBackgroundElement) return;
+
+    let isAnimationTicking = false;
 
     window.addEventListener('scroll', () => {
-        if (!ticking && heroBg) {
+        if (!isAnimationTicking) {
             window.requestAnimationFrame(() => {
-                const scrolled = window.pageYOffset;
-                // Only animate if in viewport height scope
-                if (scrolled < window.innerHeight) {
-                    heroBg.style.transform = `translate3d(0, ${scrolled * 0.4}px, 0)`;
+                const scrolledDistance = window.pageYOffset;
+                if (scrolledDistance < window.innerHeight) {
+                    const translateYOffset = scrolledDistance * PARALLAX_SPEED_FACTOR;
+                    heroBackgroundElement.style.transform = `translate3d(0, ${translateYOffset}px, 0)`;
                 }
-                ticking = false;
+                isAnimationTicking = false;
             });
-            ticking = true;
+            isAnimationTicking = true;
         }
     });
+}
 
-    // 8. Set Language (DE default, or stored preference)
-    let savedLang = 'de';
-    try {
-        savedLang = localStorage.getItem('preferredLang') || 'de';
-    } catch (e) {
-        console.warn('Unable to read language preference from localStorage:', e);
+/**
+ * Safe initializer function for sub-components (Highlights Slider, 3D Slice Gallery, Lightbox).
+ * 
+ * @returns {void}
+ */
+function initializePageComponents() {
+    if (typeof initSlider === 'function') {
+        initSlider();
     }
-    setLanguage(savedLang);
+
+    let galleryImageSources = [];
+    if (typeof initSliceGallery === 'function') {
+        galleryImageSources = initSliceGallery();
+    }
+
+    initLightbox(galleryImageSources);
+}
+
+/**
+ * Main DOM Content Loaded event listener entry point.
+ * Initializes all modular UI components and applies saved language preferences.
+ */
+document.addEventListener('DOMContentLoaded', () => {
+    setupLanguageSwitcher();
+    setupBurgerMenu();
+    setupDiscoverButton();
+    setupBackToTopButton();
+    setupScrollReveals();
+    setupParallaxEffect();
+    initializePageComponents();
+
+    const initialLanguage = getStoredLanguage();
+    setLanguage(initialLanguage);
 });
