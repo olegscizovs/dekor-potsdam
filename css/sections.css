@@ -3,11 +3,14 @@
    ========================================================================== */
 .section {
     min-height: 100vh;
+    min-height: 100dvh;
     padding: var(--space-xl) 5%;
     display: flex;
     align-items: center;
     position: relative;
 }
+
+
 
 .container {
     max-width: 1400px;
@@ -17,4 +20,94 @@
 
 .container-narrow {
     max-width: 800px;
+}
+
+
+/* ==========================================================================
+   Nav-Jump Golden Glow & Emerge Animation
+   ========================================================================== */
+.section.nav-glow-active .container,
+.section.nav-glow-active .hero-content {
+    animation: navSectionEmerge 1.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.section.nav-glow-active h1,
+.section.nav-glow-active h2,
+.section.nav-glow-active h3,
+.section.nav-glow-active p,
+.section.nav-glow-active address {
+    animation: navTextGlow 1.5s ease-in-out forwards;
+}
+
+.section.nav-glow-active img:not(.social-link img),
+.section.nav-glow-active .slider-card,
+.section.nav-glow-active .slice-gallery,
+.section.nav-glow-active .social-link {
+    animation: navBoxGlow 1.5s ease-in-out forwards;
+}
+
+@keyframes navSectionEmerge {
+    0% {
+        transform: scale(0.985);
+    }
+    45% {
+        transform: scale(1.015);
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+
+@keyframes navTextGlow {
+    0% {
+        text-shadow: 0 0 0 rgba(212, 175, 55, 0);
+    }
+    45% {
+        text-shadow:
+            0 0 14px rgba(212, 175, 55, 0.85),
+            0 0 32px rgba(255, 223, 128, 0.55);
+    }
+    100% {
+        text-shadow: 0 0 0 rgba(212, 175, 55, 0);
+    }
+}
+
+@keyframes navBoxGlow {
+    0% {
+        box-shadow: 0 0 0 rgba(212, 175, 55, 0);
+    }
+    45% {
+        box-shadow:
+            0 0 22px rgba(212, 175, 55, 0.65),
+            0 0 48px rgba(212, 175, 55, 0.3);
+    }
+    100% {
+        box-shadow: 0 0 0 rgba(212, 175, 55, 0);
+    }
+}
+
+
+@media (prefers-reduced-motion: reduce) {
+    .section.nav-glow-active .container,
+    .section.nav-glow-active .hero-content,
+    .section.nav-glow-active h1,
+    .section.nav-glow-active h2,
+    .section.nav-glow-active h3,
+    .section.nav-glow-active p,
+    .section.nav-glow-active address,
+    .section.nav-glow-active img,
+    .section.nav-glow-active .slider-card,
+    .section.nav-glow-active .slice-gallery,
+    .section.nav-glow-active .social-link {
+        animation: none !important;
+    }
+
+    .gallery-bg-tile {
+        transform: none !important;
+    }
+
+    .highlights-bg-canvas,
+    .about-bg-canvas {
+        display: none;
+    }
 }

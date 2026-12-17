@@ -107,3 +107,38 @@
         min-height: 350px;
     }
 }
+
+
+.contact-socials {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-md, 1rem);
+    margin-top: var(--space-md, 1.25rem);
+}
+
+.social-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border: 1px solid var(--color-border, rgba(212, 175, 55, 0.3));
+    border-radius: 50%;
+    text-decoration: none;
+    transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
+}
+
+.social-link:hover,
+.social-link:focus-visible {
+    border-color: var(--color-accent, #d4af37);
+    box-shadow: 0 0 14px rgba(212, 175, 55, 0.35);
+    transform: translateY(-2px);
+}
+
+.social-link img {
+    width: 24px;
+    height: 24px;
+    object-fit: contain;
+    display: block;
+    border-radius: 50%;
+}

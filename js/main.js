@@ -30,9 +30,14 @@ function isActivationKey(event) {
  */
 function getStoredLanguage() {
     try {
+        const urlLang = new URLSearchParams(window.location.search).get('lang');
+        if (urlLang && typeof translations !== 'undefined' && translations[urlLang]) {
+            localStorage.setItem(STORAGE_KEY_PREFERRED_LANG, urlLang);
+            return urlLang;
+        }
         return localStorage.getItem(STORAGE_KEY_PREFERRED_LANG) || DEFAULT_LANGUAGE;
     } catch (error) {
-        console.warn('Unable to read language preference from localStorage:', error);
+        console.warn('Unable to read language preference:', error);
         return DEFAULT_LANGUAGE;
     }
 }
@@ -50,6 +55,30 @@ function setStoredLanguage(langCode) {
     } catch (error) {
         console.warn('Unable to save language preference to localStorage:', error);
     }
+    try {
+        const url = new URL(window.location.href);
+        url.searchParams.set('lang', langCode);
+        history.replaceState(null, '', url.pathname + url.search + url.hash);
+    } catch (error) {
+        // Ignore if history.replaceState is restricted
+    }
+    syncCrossPageLanguageLinks(langCode);
+}
+
+/**
+ * Appends ?lang=<langCode> to internal links between index.html and impressum.html
+ * so language selection persists across navigation even on file:// or separate tabs.
+ */
+function syncCrossPageLanguageLinks(langCode) {
+    const links = document.querySelectorAll('a[href*="index.html"], a[href*="impressum.html"]');
+    links.forEach((link) => {
+        const rawHref = link.getAttribute('href');
+        if (!rawHref) return;
+        const [pathPart, hashPart] = rawHref.split('#');
+        const basePath = pathPart.split('?')[0];
+        const nextHref = `${basePath}?lang=${encodeURIComponent(langCode)}${hashPart ? `#${hashPart}` : ''}`;
+        link.setAttribute('href', nextHref);
+    });
 }
 
 /**
@@ -372,8 +401,55 @@ document.addEventListener('DOMContentLoaded', () => {
     setupBackToTopButton();
     setupScrollReveals();
     setupParallaxEffect();
+    if ('scrollRestoration' in history) {
+        history.scrollRestoration = 'manual';
+    }
+    const navEntry = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
+    const isReload = navEntry ? navEntry.type === 'reload' : false;
+    if (isReload && window.location.hash) {
+        history.replaceState(null, '', window.location.pathname + window.location.search);
+    }
+    if (isReload || !window.location.hash) {
+        window.scrollTo(0, 0);
+    }
+
     initializePageComponents();
 
     const initialLanguage = getStoredLanguage();
     setLanguage(initialLanguage);
+    syncCrossPageLanguageLinks(initialLanguage);
+
+    window.addEventListener('storage', (event) => {
+        if (event.key === STORAGE_KEY_PREFERRED_LANG && event.newValue) {
+            setLanguage(event.newValue);
+            syncCrossPageLanguageLinks(event.newValue);
+        }
+    });
+
+    // Trigger golden glow animation on target section when jumping via nav or CTA links
+    function triggerSectionGlow(targetId) {
+        const targetSection = document.getElementById(targetId);
+        if (!targetSection) return;
+        if (targetSection._glowTimeout) {
+            window.clearTimeout(targetSection._glowTimeout);
+        }
+        targetSection.classList.remove('nav-glow-active');
+        void targetSection.offsetWidth;
+        targetSection.classList.add('nav-glow-active');
+        targetSection._glowTimeout = window.setTimeout(() => {
+            targetSection.classList.remove('nav-glow-active');
+            targetSection._glowTimeout = null;
+        }, 1550);
+    }
+
+    document.querySelectorAll('a[href^="#"]').forEach((link) => {
+        link.addEventListener('click', () => {
+            triggerSectionGlow(link.getAttribute('href').slice(1));
+        });
+    });
+
+    const discoverBtn = document.getElementById('discover-btn');
+    if (discoverBtn) {
+        discoverBtn.addEventListener('click', () => triggerSectionGlow('about'));
+    }
 });

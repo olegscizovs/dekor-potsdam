@@ -1,0 +1,18 @@
+
+		1. Link Impressum/DSGVO/Home Pages with language selection, because now those pages have separate Language adjustment.
+		2. Create an div gallery behind the gallery, so that the Gallery section Div BG is 
+		filled with small div's that are containing randomly sorted images;
+			and when you scroll down the page those small div images are 
+		randomly spinning by Y-axis stopping when the screen is idle and user doesn't scroll, 
+		small images div's must be 0.30 transparent, instead of div's can be collumns or other 
+		new HTML/CSS/JS features for this kind of logic if is better. 
+		for this "animation" feature;
+			and in the end of the Gallery Section div bottom before Contact section 
+		thoes small divs combines in the "Dekor Potsdam" letter label under the Image gallery,
+			and in the end when the scrolling has opened "Dekor Potsdam" letter label,
+			The label glows shiny and goes back to normal state.
+			and scrolling back must go reverse "animatioin path"
+
+		3. when using nav menu_ and jump for example from Startseite to Über Uns— all the content 
+		from Über Uns shows golden glowing animation of the div border or letter shadow 
+		of the content like text, images. 

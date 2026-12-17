@@ -8,6 +8,7 @@
     <meta name="description" content="Impressum und rechtliche Angaben für den Dekor Salon Potsdam.">
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23c4a47c' stroke-width='2'%3E%3Cpath d='M12 2L2 7L12 12L22 7L12 2Z'/%3E%3Cpath d='M2 17L12 22L22 17'/%3E%3Cpath d='M2 12L12 17L22 12'/%3E%3C/svg%3E">
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="css/cookies.css">
 </head>
 
 <body class="impressum-page">
@@ -94,6 +95,7 @@
                 <a href="index.html#gallery" class="footer-link" data-i18n="navGallery">Galerie</a>
                 <a href="index.html#contacts" class="footer-link" data-i18n="navContacts">Kontakt</a>
                 <a href="impressum.html" class="footer-link active" data-i18n="navImpressum" id="footer-impressum-link">Impressum</a>
+                <a href="dsgvo.html" class="footer-link" data-i18n="navDsgvo">DSGVO</a>
             </nav>
             <div class="footer-bottom">
                 <p data-i18n="footerCopy">&copy; 2026 Dekor Potsdam. Alle Rechte vorbehalten.</p>
@@ -102,8 +104,37 @@
     </footer>
 
     <!-- Scripts -->
-    <script src="js/translations.js"></script>
-    <script src="js/main.js"></script>
+    <script src="js/translations.js" defer></script>
+    <button id="cookie-settings-btn" class="cookie-floating-btn" aria-label="Cookie-Einstellungen" title="Cookie-Einstellungen">
+        <img src="images/cookie.png" alt="Cookies" loading="lazy" decoding="async">
+    </button>
+
+    <div id="cookie-banner" class="cookie-banner" role="dialog" aria-modal="true" aria-labelledby="cookie-title" hidden>
+        <div class="cookie-banner-content">
+            <div class="cookie-tabs" role="tablist">
+                <button type="button" class="cookie-tab-btn active" data-cookie-tab="settings" data-i18n="cookieTitle">Cookie-Einstellungen</button>
+                <button type="button" class="cookie-tab-btn" data-cookie-tab="info" data-i18n="navDsgvo">DSGVO</button>
+            </div>
+            <div id="cookie-tab-settings" class="cookie-tab-panel">
+                <h3 id="cookie-title" data-i18n="cookieTitle">Cookie-Einstellungen</h3>
+                <p data-i18n="cookieText">Wir nutzen technisch notwendige Speicherungen für Sprache &amp; Einstellungen. Für die Anzeige von Google Maps benötigen wir Ihre Einwilligung.</p>
+                <div class="cookie-actions">
+                    <button id="cookie-accept-all" class="cookie-btn cookie-btn-primary" data-i18n="cookieAcceptAll">Alle akzeptieren</button>
+                    <button id="cookie-essential" class="cookie-btn cookie-btn-secondary" data-i18n="cookieEssential">Nur notwendige</button>
+                    <button id="cookie-decline-all" class="cookie-btn cookie-btn-secondary" data-i18n="cookieDeclineAll">Alle ablehnen</button>
+                </div>
+            </div>
+            <div id="cookie-tab-info" class="cookie-tab-panel" hidden>
+                <h3 data-i18n="dsgvoTitle">Datenschutzerklärung (DSGVO)</h3>
+                <p data-i18n="dsgvoSec2Text">Wir verwenden den lokalen Speicher Ihres Browsers (localStorage), um Ihre gewählte Sprache (DE/EN/RU) sowie Ihre Cookie-Einwilligung zu speichern.</p>
+                <p data-i18n="dsgvoSec3Text">Google Maps wird erst geladen, wenn Sie über das Cookie-Banner ausdrücklich zustimmen („Alle akzeptieren“).</p>
+                <a href="dsgvo.html" class="cookie-info-link" data-i18n="navDsgvo">DSGVO</a>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/main.js" defer></script>
+    <script src="js/cookies.js" defer></script>
 </body>
 
 </html>

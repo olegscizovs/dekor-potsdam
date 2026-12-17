@@ -71,5 +71,37 @@ function initSlider() {
         updateSlidePositions();
     });
 
+    // Mouse drag & touch swipe support via Pointer Events
+    let dragStartX = 0;
+    let isDragging = false;
+    const swipeThreshold = 45;
+
+    sliderTrackElement.addEventListener('pointerdown', (e) => {
+        if (e.button !== 0 && e.pointerType === 'mouse') return;
+        dragStartX = e.clientX;
+        isDragging = true;
+        sliderTrackElement.setPointerCapture(e.pointerId);
+    });
+
+    sliderTrackElement.addEventListener('pointermove', (e) => {
+        if (!isDragging) return;
+        const deltaX = e.clientX - dragStartX;
+        if (Math.abs(deltaX) >= swipeThreshold) {
+            const step = deltaX < 0 ? 1 : -1;
+            activeSlideIndex = getCircularIndex(activeSlideIndex, step, totalCardsCount);
+            updateSlidePositions();
+            dragStartX = e.clientX;
+        }
+    });
+
+    const endDrag = () => {
+        isDragging = false;
+    };
+
+    sliderTrackElement.addEventListener('pointerup', endDrag);
+    sliderTrackElement.addEventListener('pointercancel', () => {
+        isDragging = false;
+    });
+
     updateSlidePositions();
 }

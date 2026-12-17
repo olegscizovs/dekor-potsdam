@@ -1,6 +1,27 @@
 /* ==========================================================================
    Section 2: About (Split Layout)
    ========================================================================== */
+.about-section {
+    background-color: var(--color-bg-surface);
+    overflow: hidden;
+}
+
+.about-section .container {
+    position: relative;
+    z-index: 2;
+}
+
+.about-bg-canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 18%, black 100%);
+    mask-image: linear-gradient(to bottom, transparent 0%, black 18%, black 100%);
+}
+
 .split-layout {
     display: grid;
     grid-template-columns: 1fr 1fr;

@@ -4,6 +4,21 @@
 
 .highlights-section {
     background-color: var(--color-bg-surface);
+    overflow: hidden;
+}
+
+.highlights-section .container {
+    position: relative;
+    z-index: 2;
+}
+
+.highlights-bg-canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
 }
 
 .slider-wrapper {
@@ -13,6 +28,21 @@
     justify-content: center;
     gap: var(--space-md);
     height: 450px;
+}
+
+.slider-wrapper::before {
+    content: "";
+    position: absolute;
+    inset: -12% 8%;
+    background: radial-gradient(
+        ellipse at center,
+        rgba(212, 175, 55, 0.22) 0%,
+        rgba(212, 175, 55, 0.08) 45%,
+        transparent 75%
+    );
+    filter: blur(28px);
+    pointer-events: none;
+    z-index: 0;
 }
 
 .slider-track-container {
@@ -30,6 +60,13 @@
     display: flex;
     justify-content: center;
     align-items: center;
+    touch-action: pan-y;
+    cursor: grab;
+    user-select: none;
+}
+
+.slider-track:active {
+    cursor: grabbing;
 }
 
 .slider-card {
@@ -44,6 +81,7 @@
     pointer-events: none;
     transform: translateX(0) scale(0.6);
     z-index: 1;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.8);
 }
 
 .slider-card.active {
@@ -51,7 +89,6 @@
     transform: translateX(0) scale(1);
     z-index: 3;
     pointer-events: auto;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.8);
 }
 
 .slider-card.prev {
@@ -109,6 +146,8 @@
     height: 200px;
     /* Reduced from 250px to allow text to fit without cutting bottom border */
     object-fit: cover;
+    pointer-events: none;
+    -webkit-user-drag: none;
 }
 
 .card-content {

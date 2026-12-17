@@ -5,9 +5,12 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Dekor Potsdam | Luxury Decoration</title>
-    <meta name="description" content="Dekor Salon Potsdam - Ihr Partner für exklusive Wand-, Decken- und Bodengestaltung. Einzigartige Spachteltechniken, hochwertiger Stuck und modernes Raumdesign.">
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23c4a47c' stroke-width='2'%3E%3Cpath d='M12 2L2 7L12 12L22 7L12 2Z'/%3E%3Cpath d='M2 17L12 22L22 17'/%3E%3Cpath d='M2 12L12 17L22 12'/%3E%3C/svg%3E">
+    <meta name="description"
+        content="Dekor Salon Potsdam - Ihr Partner für exklusive Wand-, Decken- und Bodengestaltung. Einzigartige Spachteltechniken, hochwertiger Stuck und modernes Raumdesign.">
+    <link rel="icon" type="image/svg+xml"
+        href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23c4a47c' stroke-width='2'%3E%3Cpath d='M12 2L2 7L12 12L22 7L12 2Z'/%3E%3Cpath d='M2 17L12 22L22 17'/%3E%3Cpath d='M2 12L12 17L22 12'/%3E%3C/svg%3E">
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="css/cookies.css">
 </head>
 
 <body>
@@ -77,28 +80,33 @@
 
         <!-- Section 2: About -->
         <section id="about" class="section about-section">
+            <canvas id="about-bg-canvas" class="about-bg-canvas" aria-hidden="true"></canvas>
             <div class="container split-layout">
                 <div class="split-text reveal-on-scroll">
                     <h2 class="section-title" data-i18n="aboutTitle">Dekor Salon Potsdam - Ihr Partner für
                         Raumgestaltung</h2>
                     <ul class="section-list">
                         <li data-i18n="aboutList1">Individuelle Wand-, Decken- & Bodengestaltung</li>
-                        <li data-i18n="aboutList2">Hochwertige, natürliche und schadstofffreie Materialien für ein gesundes Raumklima - kombiniert mit kreativen Techniken und beeindruckenden Effekten.</li>
+                        <li data-i18n="aboutList2">Hochwertige, natürliche und schadstofffreie Materialien für ein
+                            gesundes Raumklima - kombiniert mit kreativen Techniken und beeindruckenden Effekten.</li>
                         <li data-i18n="aboutList3">Professionelle Umsetzung mit Liebe zum Detail</li>
                         <li data-i18n="aboutList4">Gestalten Sie Ihr Zuhause neu - stilvoll & einzigartig!</li>
                         <li data-i18n="aboutList5">Besuchen Sie unsere Ausstellung!</li>
                         <li data-i18n="aboutList6">Vereinbaren Sie einen Termin für eine persönliche Beratung</li>
-                        <li data-i18n="aboutList7">Oder schauen Sie sich unsere Werke selbst an - Eingang durch den Kosmetiksalon "Lera"</li>
+                        <li data-i18n="aboutList7">Oder schauen Sie sich unsere Werke selbst an - Eingang durch den
+                            Kosmetiksalon "Lera"</li>
                     </ul>
                 </div>
                 <div class="split-image-container reveal-on-scroll">
-                    <img src="images/6.jpg" alt="Detailed view of luxury decorative plaster texture"
-                        class="responsive-img lazyload" loading="lazy">
+                    <img src="images/6.jpg" alt="Detailed view of luxury decorative plaster texture" loading="lazy"
+                        decoding="async" class="responsive-img lazyload" loading="lazy">
                 </div>
             </div>
+            <div id="gallery-bg-label" class="gallery-bg-label" aria-hidden="true">Dekor Potsdam</div>
         </section>
         <!-- Section 3: Highlights -->
         <section id="highlights" class="section highlights-section">
+            <canvas id="highlights-bg-canvas" class="highlights-bg-canvas" aria-hidden="true"></canvas>
             <div class="container">
                 <h2 class="section-title text-center reveal-on-scroll" data-i18n="highlightsTitle">Unsere Highlights
                 </h2>
@@ -115,7 +123,7 @@
                         <div class="slider-track" id="highlights-slider">
                             <!-- Card 1 -->
                             <div class="slider-card">
-                                <img src="images/1.jpg" alt="Venetian Stucco Texture" loading="lazy">
+                                <img src="images/1.jpg" alt="Venetian Stucco Texture" loading="lazy" decoding="async">
                                 <div class="card-content">
                                     <h3 data-i18n="card1Title">Professionelle Gestaltung</h3>
                                     <p data-i18n="card1Desc">Ästhetik und Funktionalität in jedem Raum.</p>
@@ -123,7 +131,7 @@
                             </div>
                             <!-- Card 2 -->
                             <div class="slider-card">
-                                <img src="images/2.jpg" alt="Microcement Texture" loading="lazy">
+                                <img src="images/2.jpg" alt="Microcement Texture" loading="lazy" decoding="async">
                                 <div class="card-content">
                                     <h3 data-i18n="card2Title">Hochwertige Materialien</h3>
                                     <p data-i18n="card2Desc">Schadstofffreie und natürliche Materialien.</p>
@@ -131,7 +139,7 @@
                             </div>
                             <!-- Card 3 -->
                             <div class="slider-card">
-                                <img src="images/3.jpg" alt="Marmorino Texture" loading="lazy">
+                                <img src="images/3.jpg" alt="Marmorino Texture" loading="lazy" decoding="async">
                                 <div class="card-content">
                                     <h3 data-i18n="card3Title">Renovierung leicht gemacht</h3>
                                     <p data-i18n="card3Desc">Ob kleine Ausbesserungen oder umfassende
@@ -140,7 +148,7 @@
                             </div>
                             <!-- Card 4 -->
                             <div class="slider-card">
-                                <img src="images/4.jpg" alt="Travertino Texture" loading="lazy">
+                                <img src="images/8.jpg" alt="Travertino Texture" loading="lazy" decoding="async">
                                 <div class="card-content">
                                     <h3 data-i18n="card4Title">Erfahrene Malermeister</h3>
                                     <p data-i18n="card4Desc">Unser Team besteht aus erfahrenen Experten, die Ihre
@@ -158,45 +166,68 @@
                     </button>
                 </div>
             </div>
+            <div id="gallery-bg-label" class="gallery-bg-label" aria-hidden="true">Dekor Potsdam</div>
         </section>
 
         <!-- Section 4: 3D Transform Gallery -->
         <section id="gallery" class="section cube-gallery-section">
-            <div class="container">
+            <div id="gallery-bg-grid" class="gallery-bg-grid" aria-hidden="true"></div>
+            <div class="container gallery-foreground">
                 <h2 class="section-title text-center reveal-on-scroll" data-i18n="galleryTitle">Unser Portfolio</h2>
                 <div class="slice-gallery-wrapper reveal-on-scroll">
                     <button class="slice-btn slice-prev" aria-label="Previous Image" tabindex="0">
-                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
                             <path d="M15 18l-6-6 6-6" />
                         </svg>
                     </button>
                     <div id="slice-gallery" class="slice-gallery" tabindex="0" aria-label="3D Transforming Gallery">
-                        <img src="images/18.jpg" alt="Edle goldene Spachteltechnik an einer Wand" style="display:none;" class="gallery-source" loading="lazy">
-                        <img src="images/14.jpg" alt="Moderner fugenloser Boden im Bad" style="display:none;" class="gallery-source" loading="lazy">
-                        <img src="images/15.jpg" alt="Dekorative Putzstruktur in warmen Erdtönen" style="display:none;" class="gallery-source" loading="lazy">
-                        <img src="images/16.jpg" alt="Ausstellungsraum mit Mustertafeln" style="display:none;" class="gallery-source" loading="lazy">
-                        <img src="images/20.jpg" alt="Hochwertige Wandveredelung im Wohnzimmer" style="display:none;" class="gallery-source" loading="lazy">
-                        <img src="images/12.jpg" alt="Feine Stuckarbeiten an der Decke" style="display:none;" class="gallery-source" loading="lazy">
-                        <img src="images/19.jpg" alt="Kreative Oberflächengestaltung mit Metalleffekt" style="display:none;" class="gallery-source" loading="lazy">
-                        <img src="images/27.jpg" alt="Stilvolle Betonoptik im Flurbereich" style="display:none;" class="gallery-source" loading="lazy">
-                        <img src="images/10.jpg" alt="Natürliche mineralische Putze für gesundes Wohnen" style="display:none;" class="gallery-source" loading="lazy">
-                        <img src="images/17.jpg" alt="Echtes Handwerk: Spachteltechnik im Detail" style="display:none;" class="gallery-source" loading="lazy">
-                        <img src="images/24.jpg" alt="Exklusives Küchendesign mit Mikrozement" style="display:none;" class="gallery-source" loading="lazy">
-                        <img src="images/13.jpg" alt="Elegante Treppengestaltung in edlem Finish" style="display:none;" class="gallery-source" loading="lazy">
-                        <img src="images/11.jpg" alt="Wanddesign mit marokkanischem Tadelakt" style="display:none;" class="gallery-source" loading="lazy">
-                        <img src="images/22.jpg" alt="Künstlerische Lasurtechnik im Schlafzimmer" style="display:none;" class="gallery-source" loading="lazy">
-                        <img src="images/21.jpg" alt="Individuelle Akzentwand in Goldbronze" style="display:none;" class="gallery-source" loading="lazy">
-                        <img src="images/23.jpg" alt="Fugenlose Dusche mit Mikrozementbeschichtung" style="display:none;" class="gallery-source" loading="lazy">
-                        <img src="images/25.jpg" alt="Rustikale Steinoptik für Kaminwände" style="display:none;" class="gallery-source" loading="lazy">
-                        <img src="images/26.jpg" alt="Perfekt geschliffener Designerboden" style="display:none;" class="gallery-source" loading="lazy">
+                        <img src="images/18.jpg" alt="Edle goldene Spachteltechnik an einer Wand" style="display:none;"
+                            class="gallery-source" loading="lazy">
+                        <img src="images/14.jpg" alt="Moderner fugenloser Boden im Bad" style="display:none;"
+                            class="gallery-source" loading="lazy">
+                        <img src="images/15.jpg" alt="Dekorative Putzstruktur in warmen Erdtönen" style="display:none;"
+                            class="gallery-source" loading="lazy">
+                        <img src="images/16.jpg" alt="Ausstellungsraum mit Mustertafeln" style="display:none;"
+                            class="gallery-source" loading="lazy">
+                        <img src="images/20.jpg" alt="Hochwertige Wandveredelung im Wohnzimmer" style="display:none;"
+                            class="gallery-source" loading="lazy">
+                        <img src="images/12.jpg" alt="Feine Stuckarbeiten an der Decke" style="display:none;"
+                            class="gallery-source" loading="lazy">
+                        <img src="images/19.jpg" alt="Kreative Oberflächengestaltung mit Metalleffekt"
+                            style="display:none;" class="gallery-source" loading="lazy">
+                        <img src="images/27.jpg" alt="Stilvolle Betonoptik im Flurbereich" style="display:none;"
+                            class="gallery-source" loading="lazy">
+                        <img src="images/10.jpg" alt="Natürliche mineralische Putze für gesundes Wohnen"
+                            style="display:none;" class="gallery-source" loading="lazy">
+                        <img src="images/17.jpg" alt="Echtes Handwerk: Spachteltechnik im Detail" style="display:none;"
+                            class="gallery-source" loading="lazy">
+                        <img src="images/24.jpg" alt="Exklusives Küchendesign mit Mikrozement" style="display:none;"
+                            class="gallery-source" loading="lazy">
+                        <img src="images/13.jpg" alt="Elegante Treppengestaltung in edlem Finish" style="display:none;"
+                            class="gallery-source" loading="lazy">
+                        <img src="images/11.jpg" alt="Wanddesign mit marokkanischem Tadelakt" style="display:none;"
+                            class="gallery-source" loading="lazy">
+                        <img src="images/22.jpg" alt="Künstlerische Lasurtechnik im Schlafzimmer" style="display:none;"
+                            class="gallery-source" loading="lazy">
+                        <img src="images/21.jpg" alt="Individuelle Akzentwand in Goldbronze" style="display:none;"
+                            class="gallery-source" loading="lazy">
+                        <img src="images/23.jpg" alt="Fugenlose Dusche mit Mikrozementbeschichtung"
+                            style="display:none;" class="gallery-source" loading="lazy">
+                        <img src="images/25.jpg" alt="Rustikale Steinoptik für Kaminwände" style="display:none;"
+                            class="gallery-source" loading="lazy">
+                        <img src="images/26.jpg" alt="Perfekt geschliffener Designerboden" style="display:none;"
+                            class="gallery-source" loading="lazy">
                     </div>
                     <button class="slice-btn slice-next" aria-label="Next Image" tabindex="0">
-                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
                             <path d="M9 18l6-6-6-6" />
                         </svg>
                     </button>
                 </div>
             </div>
+            <div id="gallery-bg-label" class="gallery-bg-label" aria-hidden="true">Dekor Potsdam</div>
         </section>
         <!-- Section 5: Contacts -->
         <section id="contacts" class="section contacts-section">
@@ -206,7 +237,8 @@
                     <div class="contact-info">
                         <address class="contact-details">
                             <p class="contact-label" data-i18n="contactAddressLabel">Adresse:</p>
-                            <p class="contact-value" data-i18n="contactAddress">Gutenbergstraße 32, Potsdam, 14467, Deutschland</p>
+                            <p class="contact-value" data-i18n="contactAddress">Gutenbergstraße 32, Potsdam, 14467,
+                                Deutschland</p>
 
                             <p class="contact-label" data-i18n="contactPhoneLabel">Telefon:</p>
                             <p class="contact-value" data-i18n="contactPhone">+49 152 34599997</p>
@@ -217,13 +249,34 @@
                             <p class="contact-label" data-i18n="contactHoursLabel">Öffnungszeiten:</p>
                             <p class="contact-value" data-i18n="contactHours">nach Vereinbarung</p>
                         </address>
+                        <div class="contact-socials">
+                            <a href="https://www.instagram.com/dekor_salon_potsdam/" target="_blank"
+                                rel="noopener noreferrer" class="social-link"
+                                aria-label="Instagram @DEKOR_SALON_POTSDAM" title="Instagram">
+                                <img src="images/instagram.png" alt="Instagram" loading="lazy" decoding="async">
+                            </a>
+                            <a href="https://wa.me/4915234599997" target="_blank" rel="noopener noreferrer"
+                                class="social-link" aria-label="WhatsApp" title="WhatsApp">
+                                <img src="images/whatsapp.png" alt="WhatsApp" loading="lazy" decoding="async">
+                            </a>
+                        </div>
                     </div>
                     <div class="contact-map">
-                        <iframe class="map-iframe" src="https://maps.google.com/maps?q=Gutenbergstra%C3%9Fe%2032%2C%2014467%20Potsdam%2C%20Deutschland&t=&z=15&ie=UTF8&iwloc=&output=embed" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer" title="Google Map of Dekor Salon Potsdam"></iframe>
-                        <a href="https://maps.google.com/?q=Gutenbergstraße+32,+14467+Potsdam,+Deutschland" target="_blank" rel="noopener noreferrer" class="map-external-link">In Google Maps öffnen / Open in Google Maps</a>
+                        <div id="map-consent-placeholder" class="map-consent-placeholder">
+                            <p data-i18n="mapConsentText">Google Maps ist deaktiviert, da Cookies abgelehnt wurden.</p>
+                            <button id="map-consent-btn" class="cta-button" type="button" data-i18n="mapConsentBtn">Cookies akzeptieren &amp; Karte laden</button>
+                        </div>
+                        <iframe id="google-map-iframe" class="map-iframe"
+                            data-src="https://maps.google.com/maps?q=Gutenbergstra%C3%9Fe%2032%2C%2014467%20Potsdam%2C%20Deutschland&t=&z=15&ie=UTF8&iwloc=&output=embed"
+                            width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"
+                            referrerpolicy="no-referrer" title="Google Map of Dekor Salon Potsdam" hidden></iframe>
+                        <a href="https://maps.google.com/?q=Gutenbergstraße+32,+14467+Potsdam,+Deutschland"
+                            target="_blank" rel="noopener noreferrer" class="map-external-link">In Google Maps öffnen /
+                            Open in Google Maps</a>
                     </div>
                 </div>
             </div>
+            <div id="gallery-bg-label" class="gallery-bg-label" aria-hidden="true">Dekor Potsdam</div>
         </section>
     </main>
 
@@ -237,6 +290,7 @@
                 <a href="#gallery" class="footer-link" data-i18n="navGallery">Galerie</a>
                 <a href="#contacts" class="footer-link" data-i18n="navContacts">Kontakt</a>
                 <a href="impressum.html" class="footer-link" data-i18n="navImpressum">Impressum</a>
+                <a href="dsgvo.html" class="footer-link" data-i18n="navDsgvo">DSGVO</a>
             </nav>
             <div class="footer-bottom">
                 <p data-i18n="footerCopy">&copy; 2026 Dekor Potsdam. Alle Rechte vorbehalten.</p>
@@ -275,10 +329,41 @@
     </button>
 
     <!-- External Scripts for modularity -->
-    <script src="js/translations.js"></script>
-    <script src="js/slider.js"></script>
-    <script src="js/slice-gallery.js"></script>
-    <script src="js/main.js"></script>
+    <script src="js/translations.js" defer></script>
+    <script src="js/slider.js" defer></script>
+    <script src="js/slice-gallery.js" defer></script>
+    <script src="js/gallery-bg.js" defer></script>
+    <script src="js/highlights-bg.js" defer></script>
+    <button id="cookie-settings-btn" class="cookie-floating-btn" aria-label="Cookie-Einstellungen" title="Cookie-Einstellungen">
+        <img src="images/cookie.png" alt="Cookies" loading="lazy" decoding="async">
+    </button>
+
+    <div id="cookie-banner" class="cookie-banner" role="dialog" aria-modal="true" aria-labelledby="cookie-title" hidden>
+        <div class="cookie-banner-content">
+            <div class="cookie-tabs" role="tablist">
+                <button type="button" class="cookie-tab-btn active" data-cookie-tab="settings" data-i18n="cookieTitle">Cookie-Einstellungen</button>
+                <button type="button" class="cookie-tab-btn" data-cookie-tab="info" data-i18n="navDsgvo">DSGVO</button>
+            </div>
+            <div id="cookie-tab-settings" class="cookie-tab-panel">
+                <h3 id="cookie-title" data-i18n="cookieTitle">Cookie-Einstellungen</h3>
+                <p data-i18n="cookieText">Wir nutzen technisch notwendige Speicherungen für Sprache &amp; Einstellungen. Für die Anzeige von Google Maps benötigen wir Ihre Einwilligung.</p>
+                <div class="cookie-actions">
+                    <button id="cookie-accept-all" class="cookie-btn cookie-btn-primary" data-i18n="cookieAcceptAll">Alle akzeptieren</button>
+                    <button id="cookie-essential" class="cookie-btn cookie-btn-secondary" data-i18n="cookieEssential">Nur notwendige</button>
+                    <button id="cookie-decline-all" class="cookie-btn cookie-btn-secondary" data-i18n="cookieDeclineAll">Alle ablehnen</button>
+                </div>
+            </div>
+            <div id="cookie-tab-info" class="cookie-tab-panel" hidden>
+                <h3 data-i18n="dsgvoTitle">Datenschutzerklärung (DSGVO)</h3>
+                <p data-i18n="dsgvoSec2Text">Wir verwenden den lokalen Speicher Ihres Browsers (localStorage), um Ihre gewählte Sprache (DE/EN/RU) sowie Ihre Cookie-Einwilligung zu speichern.</p>
+                <p data-i18n="dsgvoSec3Text">Google Maps wird erst geladen, wenn Sie über das Cookie-Banner ausdrücklich zustimmen („Alle akzeptieren“).</p>
+                <a href="dsgvo.html" class="cookie-info-link" data-i18n="navDsgvo">DSGVO</a>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/main.js" defer></script>
+    <script src="js/cookies.js" defer></script>
 </body>
 
 </html>
